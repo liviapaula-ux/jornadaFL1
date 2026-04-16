@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada FoodLover: O Pedido da Sua Vida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+        }
+
+        .bg-ifood-red { background-color: #EA1D2C; }
+        .text-ifood-red { color: #EA1D2C; }
+        .border-ifood-red { border-color: #EA1D2C; }
+        
+        .journey-step {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .active-step {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(234, 29, 44, 0.2);
+            border: 2px solid #EA1D2C;
+        }
+
+        .road-container {
+            position: relative;
+            background: linear-gradient(90deg, transparent 5%, #e2e8f0 5%, #e2e8f0 95%, transparent 95%);
+            height: 4px;
+        }
+
+        .logo-container img {
+            max-width: 250px;
+            height: auto;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+    <!-- Header / Hero com Logo -->
+    <header class="bg-white pt-10 pb-12 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <!-- Início da Jornada: Logótipo enviado pelo utilizador -->
+            <div class="logo-container mb-8">
+                <img src="Gemini_Generated_Image_dc29radc29radc29 (1).jpg" alt="Logo Jornada FoodLover" class="rounded-2xl shadow-sm">
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-100 text-ifood-red text-xs font-bold uppercase tracking-widest mb-4">
+                🛵 O Seu Pedido Está a Caminho
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black tracking-tighter mb-4 leading-tight">
+                Jornada do FoodLover: <br><span class="text-ifood-red italic">A Nutrição da Sua Vida.</span>
+            </h1>
+            <p class="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                Baseado no seu mapa de vida e nos dados reais da nossa casa, criamos uma rota onde o iFood é o combustível para cada parada sua.
+            </p>
+        </div>
+    </header>
+
+    <!-- Seção Interativa: A Rota da Vida (Inspirada no Desenho do Usuário) -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center">
+                <h2 class="text-2xl font-black uppercase tracking-tighter text-slate-400 mb-2">Sua Rota de Entrega</h2>
+                <p class="text-sm font-bold text-slate-500 uppercase tracking-widest">Clique nas paradas para ver como te apoiamos</p>
+            </div>
+
+            <!-- Road UI -->
+            <div class="relative mb-20">
+                <div class="road-container hidden md:block top-1/2 -translate-y-1/2"></div>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4 relative z-10">
+                    
+                    <button onclick="changeJourney('start')" id="btn-start" class="journey-step active-step bg-white p-6 rounded-3xl border border-slate-200 text-center">
+                        <span class="text-3xl block mb-2">🌱</span>
+                        <span class="text-xs font-black uppercase tracking-tighter">Cheguei!</span>
+                        <span class="text-[10px] text-slate-400 block mt-1">Onboarding</span>
+                    </button>
+
+                    <button onclick="changeJourney('growth')" id="btn-growth" class="journey-step bg-white p-6 rounded-3xl border border-slate-200 text-center">
+                        <span class="text-3xl block mb-2">🚀</span>
+                        <span class="text-xs font-black uppercase tracking-tighter">Carreira</span>
+                        <span class="text-[10px] text-slate-400 block mt-1">Crescimento</span>
+                    </button>
+
+                    <button onclick="changeJourney('selfcare')" id="btn-selfcare" class="journey-step bg-white p-6 rounded-3xl border border-slate-200 text-center">
+                        <span class="text-3xl block mb-2">🧘</span>
+                        <span class="text-xs font-black uppercase tracking-tighter">Cuidado</span>
+                        <span class="text-[10px] text-slate-400 block mt-1">Bem-estar</span>
+                    </button>
+
+                    <button onclick="changeJourney('family')" id="btn-family" class="journey-step bg-white p-6 rounded-3xl border border-slate-200 text-center">
+                        <span class="text-3xl block mb-2">🏠</span>
+                        <span class="text-xs font-black uppercase tracking-tighter">Família</span>
+                        <span class="text-[10px] text-slate-400 block mt-1">Momentos</span>
+                    </button>
+
+                    <button onclick="changeJourney('future')" id="btn-future" class="journey-step bg-white p-6 rounded-3xl border border-slate-200 text-center">
+                        <span class="text-3xl block mb-2">🏆</span>
+                        <span class="text-xs font-black uppercase tracking-tighter">Plenitude</span>
+                        <span class="text-[10px] text-slate-400 block mt-1">Futuro</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Content Display Area -->
+            <div id="journey-content" class="bg-slate-50 rounded-[40px] p-8 md:p-12 border border-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 id="j-title" class="text-3xl font-black mb-4 uppercase tracking-tighter text-ifood-red">Bem-vindo à Cozinha!</h3>
+                    <p id="j-desc" class="text-slate-600 leading-relaxed mb-6">
+                        Você acabou de entrar! É a hora de escolher sua **Operadora de Saúde** (Bradesco ou Unimed) - lembre-se, é a sua única chance! Como você ainda está se ambientando, seus 1.520 pontos (Flex_10) garantem o essencial e o lazer.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3 bg-white p-4 rounded-2xl shadow-sm">
+                            <span class="text-2xl">🍱</span>
+                            <div>
+                                <h4 class="font-black text-sm uppercase">O Especial da Casa: Wellhub</h4>
+                                <p class="text-xs text-slate-500">Acesso a +25k academias para você começar com energia total.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white p-4 rounded-2xl shadow-sm">
+                            <span class="text-2xl">⚖️</span>
+                            <div>
+                                <h4 class="font-black text-sm uppercase">Segurança Leggal</h4>
+                                <p class="text-xs text-slate-500">Consultas jurídicas ilimitadas para organizar sua nova vida.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-[40px] shadow-xl border border-slate-100">
+                    <h4 class="font-black text-xs uppercase text-slate-400 mb-6 text-center">Sua Mochila de Benefícios (Foco)</h4>
+                    <div class="chart-container">
+                        <canvas id="journeyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: iFamily - O Coração da Jornada -->
+    <section class="py-20 bg-ifood-red text-white overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="bg-white/20 p-2 inline-block rounded-2xl mb-6">
+                        <span class="text-3xl">💛</span>
+                    </div>
+                    <h2 class="text-4xl font-black mb-6 uppercase tracking-tighter">iFamily: O Tempero Humano.</h2>
+                    <p class="text-lg opacity-90 mb-8 leading-relaxed">
+                        A vida muda e nós mudamos com você. O iFamily é o nosso abraço nos momentos que importam. Não é apenas política, é acolhimento.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white/10 p-5 rounded-3xl border border-white/20">
+                            <span class="text-2xl block mb-2">👶</span>
+                            <h5 class="font-bold mb-1">Chegada de Filhos</h5>
+                            <p class="text-xs opacity-80">180 dias (Maternidade) e 60 dias (Paternidade). Tempo para o que é real.</p>
+                        </div>
+                        <div class="bg-white/10 p-5 rounded-3xl border border-white/20">
+                            <span class="text-2xl block mb-2">🕊️</span>
+                            <h5 class="font-bold mb-1">Acolhimento</h5>
+                            <p class="text-xs opacity-80">Suporte em momentos sensíveis, como perdas gestacionais. Você não está sozinho.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white text-slate-900 p-8 md:p-12 rounded-[60px] shadow-2xl">
+                    <h4 class="font-black text-2xl mb-8 text-center uppercase tracking-tighter">Subsídio para a Família</h4>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                            <div>
+                                <span class="block font-black text-sm uppercase">Flex_10 & 20</span>
+                                <span class="text-xs text-slate-400">Operacional / Especialista</span>
+                            </div>
+                            <span class="font-black text-ifood-red">2º Dep. 100% (335 pts)</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                            <div>
+                                <span class="block font-black text-sm uppercase">Flex_30 a 50</span>
+                                <span class="text-xs text-slate-400">Liderança</span>
+                            </div>
+                            <span class="font-black text-ifood-red">2º Dep. 100% (736 pts)</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 text-center uppercase font-bold mt-4 italic leading-tight text-center">
+                            * O 1º dependente é sempre por conta do FoodLover (via pontos livres ou desconto em folha).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute top-0 right-0 w-64 h-64 bg-yellow-400 rounded-full blur-[100px] opacity-20 -mr-32 -mt-32"></div>
+    </section>
+
+    <!-- Seção: Despensa de Benefícios (Regras Técnicas Simplificadas) -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-black uppercase tracking-tighter mb-2">Nossa Despensa</h2>
+                <p class="text-slate-500">Tudo o que você precisa saber para "fechar seu pedido".</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card: Pontos Flex -->
+                <div class="bg-white p-8 rounded-[40px] shadow-sm border border-slate-200">
+                    <h4 class="font-black text-lg mb-6 flex items-center gap-2">🛒 Pontos por Grade</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between"><span>Estagiário / Aprendiz</span> <span class="font-bold">1.520</span></li>
+                        <li class="flex justify-between"><span>Analista (Flex_10)</span> <span class="font-bold">1.520</span></li>
+                        <li class="flex justify-between"><span>Coord / Esp (Flex_20)</span> <span class="font-bold">1.827</span></li>
+                        <li class="flex justify-between"><span>Gerente (Flex_30)</span> <span class="font-bold">2.735</span></li>
+                        <li class="flex justify-between"><span>C-Level (Flex_50)</span> <span class="font-bold">5.623</span></li>
+                    </ul>
+                </div>
+
+                <!-- Card: Regras Críticas -->
+                <div class="bg-white p-8 rounded-[40px] shadow-sm border border-slate-200">
+                    <h4 class="font-black text-lg mb-6 flex items-center gap-2">⚠️ Regras de Trânsito</h4>
+                    <ul class="space-y-4 text-xs">
+                        <li class="flex gap-2"><span>✅</span> <strong>Saúde:</strong> Upgrade (12 meses) | Downgrade (24 meses).</li>
+                        <li class="flex gap-2"><span>✅</span> <strong>Eleição Geral:</strong> Anual (prazo de 7 dias).</li>
+                        <li class="flex gap-2"><span>✅</span> <strong>Idiomas:</strong> R$ 3.600/ano via reembolso em conta.</li>
+                        <li class="flex gap-2"><span>✅</span> <strong>Cultura:</strong> Valor fixo de R$ 50,00 obrigatórios.</li>
+                    </ul>
+                </div>
+
+                <!-- Card: Vidalink -->
+                <div class="bg-white p-8 rounded-[40px] shadow-sm border border-slate-200">
+                    <h4 class="font-black text-lg mb-6 flex items-center gap-2">💊 Vidalink (Farmácia)</h4>
+                    <p class="text-xs text-slate-500 mb-4">Apoio direto na sua saúde preventiva e tratamento.</p>
+                    <div class="bg-red-50 p-4 rounded-2xl">
+                        <span class="block font-black text-ifood-red text-xl">50% Subsídio</span>
+                        <span class="text-[10px] text-slate-400 uppercase font-bold">Medicamentos Crônicos & Saúde Mental</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-4">* Limite de crédito mensal de R$ 200,00 para FoodLovers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12 border-t border-slate-200 text-center">
+        <p class="text-slate-400 text-sm font-medium mb-2">Criado com <span class="text-ifood-red">♥</span> para os FoodLovers.</p>
+        <div class="flex justify-center gap-4 text-[10px] font-black uppercase tracking-widest text-slate-300">
+            <span>Originalidade</span>
+            <span>Didatismo</span>
+            <span>Acolhimento</span>
+        </div>
+    </footer>
+
+    <script>
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#94a3b8';
+
+        const journeyData = {
+            start: {
+                title: "Bem-vindo à Cozinha!",
+                desc: "Você acabou de entrar! É a hora de escolher sua **Operadora de Saúde** (Bradesco ou Unimed) - lembre-se, é a sua única chance! Como você ainda está se ambientando, seus 1.520 pontos (Flex_10) garantem o essencial e o lazer.",
+                items: [
+                    { icon: "🍱", title: "Wellhub Expert", text: "Acesso a +25k academias para começar com energia." },
+                    { icon: "⚖️", title: "Segurança Leggal", text: "Consultas jurídicas ilimitadas para organizar sua nova vida." }
+                ],
+                chartData: [40, 30, 20, 10]
+            },
+            growth: {
+                title: "Acelerando a Entrega!",
+                desc: "Você está crescendo! Suas responsabilidades aumentam e seu pacote Flex pode chegar a 1.827 pontos (Flex_20). Hora de investir no seu futuro e na sua educação.",
+                items: [
+                    { icon: "🎓", title: "Reembolso Idiomas", text: "Até R$ 3.600 por ano para falar a língua do mundo." },
+                    { icon: "📈", title: "Reembolso Flex", text: "Acumule pontos para cursos, massagens ou gastos médicos extras." }
+                ],
+                chartData: [30, 20, 25, 25]
+            },
+            selfcare: {
+                title: "Momento Pausa e Equilíbrio",
+                desc: "Trabalho é importante, mas sua saúde é o ingrediente principal. Use a folga aniversário e o Vidalink para manter o motor revisado e o sorriso no rosto.",
+                items: [
+                    { icon: "🎂", title: "Folga Aniversário", text: "Seu dia, suas regras. Negocie com o líder e curta." },
+                    { icon: "💊", title: "Vidalink Master", text: "Subsídio de 50% em medicamentos crônicos e saúde mental." }
+                ],
+                chartData: [20, 40, 20, 20]
+            },
+            family: {
+                title: "O Almoço de Domingo",
+                desc: "Sua vida pessoal ganha novos integrantes. O iFamily entra em ação com licenças estendidas e subsídios para dependentes. É a hora do upgrade para o Plano Nacional Plus.",
+                items: [
+                    { icon: "👶", title: "iFamily Care", text: "Licenças de 180 e 60 dias. Inclusão de dependentes com subsídio." },
+                    { icon: "🐶", title: "MeuPet Love", text: "Seu pet também é família. Proteja até 3 amiguinhos." }
+                ],
+                chartData: [50, 10, 10, 30]
+            },
+            future: {
+                title: "A Plenitude do Chef",
+                desc: "Experiência e estabilidade. Seu foco é longevidade. O Seguro de Vida 36x múltiplo salarial e o Plano Premium garantem que o legado do FoodLover esteja seguro.",
+                items: [
+                    { icon: "🛡️", title: "Seguro de Vida Top", text: "Opções de até 36x o múltiplo salarial para total paz de espírito." },
+                    { icon: "🍷", title: "Plano Premium", text: "Rede Bradesco T10P. O melhor da medicina à sua disposição." }
+                ],
+                chartData: [60, 5, 5, 30]
+            }
+        };
+
+        let journeyChartInstance;
+
+        function initChart() {
+            const ctx = document.getElementById('journeyChart').getContext('2d');
+            journeyChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Saúde', 'Bem-estar', 'Educação', 'Outros'],
+                    datasets: [{
+                        data: journeyData.start.chartData,
+                        backgroundColor: ['#EA1D2C', '#FFC107', '#1A1A1A', '#e2e8f0'],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10, weight: 'bold' } } }
+                    }
+                }
+            });
+        }
+
+        window.changeJourney = function(key) {
+            const data = journeyData[key];
+            document.getElementById('j-title').innerText = data.title;
+            document.getElementById('j-desc').innerText = data.desc;
+            document.querySelectorAll('.journey-step').forEach(btn => btn.classList.remove('active-step'));
+            document.getElementById(`btn-${key}`).classList.add('active-step');
+            journeyChartInstance.data.datasets[0].data = data.chartData;
+            journeyChartInstance.update();
+            const itemsArea = document.querySelector('#journey-content .space-y-4');
+            itemsArea.innerHTML = data.items.map(item => `
+                <div class="flex items-start gap-3 bg-white p-4 rounded-2xl shadow-sm">
+                    <span class="text-2xl">${item.icon}</span>
+                    <div>
+                        <h4 class="font-black text-sm uppercase">${item.title}</h4>
+                        <p class="text-xs text-slate-500">${item.text}</p>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        window.onload = initChart;
+    </script>
+</body>
+</html>
